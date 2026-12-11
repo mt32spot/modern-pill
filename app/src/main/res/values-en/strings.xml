@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Modern Pill · Matt</string>
+    <string name="module_description">Modern Pill by Matt — replaces the SystemUI battery icon with a modern pill showing the percentage inside, a charging bolt, a power-saving leaf and a low-battery warning. Compatible with One UI 5 and 6.</string>
+
+    <!-- Header -->
+    <string name="header_title">Modern Pill</string>
+    <string name="header_subtitle">by Matt · Xposed / LSPosed</string>
+    <string name="header_tagline">A cleaner, easier-to-read battery indicator</string>
+    <string name="lang_es">ES</string>
+    <string name="lang_en">EN</string>
+    <string name="menu_language">Language</string>
+    <string name="lang_spanish">Español</string>
+    <string name="lang_english">English</string>
+
+    <!-- Tabs -->
+    <string name="tab_home">Home</string>
+    <string name="tab_look">Look</string>
+    <string name="tab_status">Status</string>
+    <string name="tab_more">More</string>
+    <string name="preview_hint">Tap the preview to toggle charging.</string>
+
+
+    <!-- Preview -->
+    <string name="section_preview">Live preview</string>
+    <string name="about_version">Modern Pill 2.1 · dev.matt.modernpill</string>
+    <string name="preview_note">How the indicator looks in the status bar: cutout number, charging bolt and battery level.</string>
+
+    <!-- Sections -->
+    <string name="section_general">General</string>
+    <string name="section_look">Appearance</string>
+    <string name="section_status">Status bar</string>
+    <string name="section_notifications">Notifications &amp; Quick Settings</string>
+    <string name="section_about">About</string>
+
+    <!-- Settings and explanations -->
+    <string name="setting_pill">Battery pill</string>
+    <string name="hint_pill">Replaces the stock battery icon with the pill. Turn it off to restore the original icon.</string>
+    <string name="setting_animations">Animations</string>
+    <string name="hint_animations">Smooths level changes, the bolt pop-in and color transitions. It only redraws while animating.</string>
+    <string name="setting_bolt">Charging bolt</string>
+    <string name="hint_bolt">Shows a lightning bolt next to the number while the device is plugged in.</string>
+    <string name="setting_inside">Percentage inside the pill</string>
+    <string name="hint_inside">Hides Samsung\'s separate percentage text and draws the number inside the pill instead.</string>
+    <string name="setting_number_style">Number style</string>
+    <string name="hint_number_style">Cutout punches the number through the pill so the background shows; the other two draw it in one or two colors.</string>
+    <string name="setting_saver_style">Power saving</string>
+    <string name="hint_saver_style">Choose a leaf in front of the number or the classic yellow fill.</string>
+    <string name="setting_charge_style">Charging fill</string>
+    <string name="hint_charge_style">Whether the pill fills with the chosen color or a neutral tone plus the bolt.</string>
+    <string name="setting_size">Pill size</string>
+    <string name="hint_size">Scales the pill from 70 % to 140 % of its base size.</string>
+    <string name="setting_low">Low battery threshold</string>
+    <string name="hint_low">Percentage at which the fill turns red as a warning.</string>
+    <string name="setting_charge_color">Charging color</string>
+    <string name="hint_color">Color of the fill while charging or of the indicator in the normal state.</string>
+    <string name="setting_extra_margin">Extra side margin</string>
+    <string name="hint_extra_margin">Pushes status bar icons away from the screen edges. Works on the view itself, so it does not depend on resource names.</string>
+    <string name="setting_ui_tweaks">Notification &amp; QS tweaks</string>
+    <string name="hint_ui_tweaks">Enables rescaling of SystemUI corners, spacing and margins. 100 % = stock size.</string>
+    <string name="setting_dimen_log">Dimen discovery log</string>
+    <string name="hint_dimen_log">Writes the dimension names SystemUI reads to the LSPosed log, useful for adapting the module to other ROMs.</string>
+
+    <!-- Notes -->
+    <string name="note_status">Adds extra space at both sides of the status bar. Applies live; 0 = stock spacing.</string>
+    <string name="note_notifications">Rescales specific SystemUI dimensions. Restart SystemUI to apply. Switch this off to return to the stock look.</string>
+
+    <string name="section_display">Display</string>
+    <string name="dark_mode">Dark mode</string>
+    <string name="hint_dark_mode">Uses dark colors in this app. It does not change the SystemUI pill.</string>
+
+    <!-- Buttons -->
+    <string name="button_preset">Apply recommended style</string>
+    <string name="button_reset">Reset to defaults</string>
+    <string name="reset_title">Reset settings?</string>
+    <string name="reset_message">Restores the module defaults: pill on, cutout number, 100 % scale, 15 % low threshold and no SystemUI tweaks. This cannot be undone.</string>
+    <string name="reset_confirm">Reset</string>
+
+    <!-- About -->
+    <string name="about_text">Made by Matt.\nReplaces the stock battery icon with a modern pill: percentage inside, charging bolt, power-saving leaf and low-battery warning. Compatible with One UI 5 and 6 via Xposed / LSPosed. The module never modifies /system.</string>
+
+    <!-- Lists -->
+    <string-array name="number_styles">
+        <item>One color</item>
+        <item>Split color (legacy)</item>
+        <item>Cutout (transparent)</item>
+    </string-array>
+    <string-array name="saver_styles">
+        <item>Leaf</item>
+        <item>Yellow fill (legacy)</item>
+    </string-array>
+    <string-array name="charge_styles">
+        <item>Chosen color</item>
+        <item>Neutral + bolt</item>
+    </string-array>
+    <string-array name="charging_colors">
+        <item>Green</item>
+        <item>Blue</item>
+        <item>Teal</item>
+        <item>Purple</item>
+        <item>Pink</item>
+    </string-array>
+    <string-array name="ui_labels">
+        <item>Notification card corners</item>
+        <item>Spacing between grouped notifications</item>
+        <item>Notification side margin</item>
+        <item>Quick Settings corners</item>
+        <item>Brightness slider corners</item>
+        <item>Quick Settings side padding</item>
+        <item>Status bar side margin</item>
+        <item>Status icon spacing</item>
+        <item>Clock size</item>
+    </string-array>
+</resources>

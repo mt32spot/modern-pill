@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Modern Pill · Matt</string>
+    <string name="module_description">Modern Pill by Matt — sustituye el icono de batería de SystemUI por una píldora moderna con el porcentaje dentro, rayo de carga, hoja de ahorro y aviso de batería baja. Compatible con One UI 5 y 6.</string>
+
+    <!-- Cabecera -->
+    <string name="header_title">Modern Pill</string>
+    <string name="header_subtitle">by Matt · Xposed / LSPosed</string>
+    <string name="header_tagline">Un indicador de batería más limpio y legible</string>
+    <string name="lang_es">ES</string>
+    <string name="lang_en">EN</string>
+    <string name="menu_language">Idioma</string>
+    <string name="lang_spanish">Español</string>
+    <string name="lang_english">English</string>
+
+    <!-- Pestañas -->
+    <string name="tab_home">Inicio</string>
+    <string name="tab_look">Apariencia</string>
+    <string name="tab_status">Barra</string>
+    <string name="tab_more">Más</string>
+    <string name="preview_hint">Toca la vista previa para alternar el estado de carga.</string>
+
+
+    <!-- Vista previa -->
+    <string name="section_preview">Vista previa</string>
+    <string name="about_version">Modern Pill 2.1 · dev.matt.modernpill</string>
+    <string name="preview_note">Así se verá el indicador en la barra de estado: número recortado, rayo de carga y nivel de batería.</string>
+
+    <!-- Secciones -->
+    <string name="section_general">General</string>
+    <string name="section_look">Apariencia</string>
+    <string name="section_status">Barra de estado</string>
+    <string name="section_notifications">Notificaciones y Quick Settings</string>
+    <string name="section_about">Acerca de</string>
+
+    <!-- Ajustes y explicaciones -->
+    <string name="setting_pill">Píldora de batería</string>
+    <string name="hint_pill">Sustituye el icono original por la píldora. Desactívala para volver al icono de fábrica.</string>
+    <string name="setting_animations">Animaciones</string>
+    <string name="hint_animations">Suaviza los cambios de nivel, la entrada del rayo y las transiciones de color. Solo consume recursos mientras se anima.</string>
+    <string name="setting_bolt">Rayo de carga</string>
+    <string name="hint_bolt">Muestra un rayo junto al número mientras el dispositivo está conectado a la corriente.</string>
+    <string name="setting_inside">Porcentaje dentro de la píldora</string>
+    <string name="hint_inside">Oculta el porcentaje independiente de Samsung y dibuja el número dentro de la píldora.</string>
+    <string name="setting_number_style">Estilo del número</string>
+    <string name="hint_number_style">Recortado deja el número transparente para que se vea el fondo; los otros dos lo dibujan con uno o dos colores.</string>
+    <string name="setting_saver_style">Ahorro de energía</string>
+    <string name="hint_saver_style">Elige entre una hoja delante del número o el relleno amarillo clásico.</string>
+    <string name="setting_charge_style">Relleno al cargar</string>
+    <string name="hint_charge_style">Define si la píldora se rellena con el color elegido o con un tono neutro acompañado del rayo.</string>
+    <string name="setting_size">Tamaño</string>
+    <string name="hint_size">Escala la píldora entre el 70 % y el 140 % de su tamaño base.</string>
+    <string name="setting_low">Batería baja por debajo de</string>
+    <string name="hint_low">Porcentaje a partir del cual el relleno pasa a rojo como aviso.</string>
+    <string name="setting_charge_color">Color de carga</string>
+    <string name="hint_color">Color del relleno mientras carga o del indicador en estado normal.</string>
+    <string name="setting_extra_margin">Margen lateral adicional</string>
+    <string name="hint_extra_margin">Separa los iconos de los bordes de la pantalla. Se aplica sobre la vista de la barra, sin depender de nombres de recursos.</string>
+    <string name="setting_ui_tweaks">Ajustes de notificación y QS</string>
+    <string name="hint_ui_tweaks">Activa el reescalado de esquinas, espaciados y márgenes de SystemUI. 100 % = tamaño original.</string>
+    <string name="setting_dimen_log">Registro de dimensiones</string>
+    <string name="hint_dimen_log">Escribe en el log de LSPosed los nombres de dimensiones que lee SystemUI; sirve para adaptar el módulo a otras ROM.</string>
+
+    <!-- Notas -->
+    <string name="note_status">Añade espacio a ambos lados de la barra de estado. Se aplica en vivo; 0 = separación original.</string>
+    <string name="note_notifications">Reescala dimensiones concretas de SystemUI. El cambio se aplica al reiniciar SystemUI. Desactiva esta opción para volver al aspecto original.</string>
+
+    <string name="section_display">Pantalla</string>
+    <string name="dark_mode">Modo oscuro</string>
+    <string name="hint_dark_mode">Usa colores oscuros en esta app. No cambia la píldora de SystemUI.</string>
+
+    <!-- Botones -->
+    <string name="button_preset">Aplicar estilo recomendado</string>
+    <string name="button_reset">Restablecer valores</string>
+    <string name="reset_title">¿Restablecer los ajustes?</string>
+    <string name="reset_message">Vuelve a los valores de fábrica del módulo: píldora activada, estilo de número recortado, escala 100 %, umbral 15 % y sin ajustes de SystemUI. No se puede deshacer.</string>
+    <string name="reset_confirm">Restablecer</string>
+
+    <!-- Acerca de -->
+    <string name="about_text">Creado por Matt.\nSustituye el icono de batería por una píldora moderna: porcentaje integrado, rayo de carga, hoja de ahorro y aviso de batería baja. Compatible con One UI 5 y 6 mediante Xposed / LSPosed. El módulo no modifica nada en /system.</string>
+
+    <!-- Listas -->
+    <string-array name="number_styles">
+        <item>Un color</item>
+        <item>Dos colores (clásico)</item>
+        <item>Recortado (transparente)</item>
+    </string-array>
+    <string-array name="saver_styles">
+        <item>Hoja</item>
+        <item>Relleno amarillo (clásico)</item>
+    </string-array>
+    <string-array name="charge_styles">
+        <item>Color elegido</item>
+        <item>Neutro + rayo</item>
+    </string-array>
+    <string-array name="charging_colors">
+        <item>Verde</item>
+        <item>Azul</item>
+        <item>Turquesa</item>
+        <item>Púrpura</item>
+        <item>Rosa</item>
+    </string-array>
+    <string-array name="ui_labels">
+        <item>Esquinas de las tarjetas de notificación</item>
+        <item>Espaciado entre notificaciones agrupadas</item>
+        <item>Margen lateral de las notificaciones</item>
+        <item>Esquinas de Quick Settings</item>
+        <item>Esquinas del control de brillo</item>
+        <item>Padding lateral de Quick Settings</item>
+        <item>Margen lateral de la barra de estado</item>
+        <item>Espaciado entre iconos del estado</item>
+        <item>Tamaño del reloj</item>
+    </string-array>
+</resources>

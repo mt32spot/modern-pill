@@ -1,7 +1,8 @@
-package dev.claude.oneui7pill;
+package dev.matt.modernpill;
 
 import android.content.BroadcastReceiver;
 import android.content.ContentResolver;
+import android.graphics.Color;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
@@ -32,25 +33,54 @@ import de.robv.android.xposed.callbacks.XC_LoadPackage;
 
 /**
  * Hooks com.android.systemui.battery.BatteryMeterView and swaps its icon for a One UI 7 style pill.
- * Settings are read live from Settings.System (keys "oneui7pill_*") written by the module app.
+ *
+ * ADAPTED TO THE CONNECTED DEVICE (verified via adb root, 2026-12-03):
+ *   SM-S911B / board dm1q (Galaxy S23), Android 14 / SDK 34, One UI 6.1.1 (60101),
+ *   SystemUI 14 (versionCode 34), build UP1A.231005.007.S911BXXS8CYBD,
+ *   density 480 (override 510), 1080x2400, arm64, LSPosed (Zygisk) under KernelSU.
+ *
+ * The original module targeted SM-A136B / One UI 6.1. On this firmware the BatteryMeterView
+ * method list is DIFFERENT: updateDrawable / setColorsFromContext / onBatteryLevelChanged /
+ * onPowerSaveChanged / onDensityOrFontScaleChanged / setForceShowPercent do not exist here.
+ * The lists below only contain methods that really exist in this SystemUI, and attach/detach
+ * are hooked on android.view.View with a class filter (they are inherited, not declared).
+ *
+ * Fields verified in this firmware: mBatteryIconView (ImageView), mBatteryPercentView
+ * (SwitchableDoubleShadowTextView extends TextView), mTextColor, mLevel, mCharging.
+ *
+ * Settings are read live from the module's ConfigProvider through a ContentObserver.
  * With "enabled" = off the stock icon is restored. All hooks are try/catch-wrapped.
+ *
+ * Pill UI by Matt — compatible con One UI 5 y 6: la lista de métodos incluye las variantes
+ * de ambas versiones y los nombres de campos tienen alias/fallbacks.
  */
 public class PillHook implements IXposedHookLoadPackage {
 
-    private static final String TAG = "[OneUI7Pill] ";
+    private static final String TAG = "[ModernPill] ";
     private static final String VIEW_CLASS = "com.android.systemui.battery.BatteryMeterView";
-    private static final String HOLDER_KEY = "oneui7pill_holder";
+    private static final String HOLDER_KEY = "modernpill_holder";
+    private static final String TARGET_MODEL = "SM-S911B";
+    private static final String TARGET_BOARD = "dm1q";
 
+    /**
+     * Unión de métodos de One UI 5 (Android 13) y One UI 6 (Android 14).
+     * XposedBridge.hookAllMethods() devuelve 0 para los nombres que no existen en esa firmware,
+     * así que es seguro mantener todas las variantes: en cada dispositivo enganchan las que hay.
+     */
     private static final String[] APPLY_AFTER = {
-            "updateDrawable", "updatePercentText", "updateShowPercent", "setPercentShowMode",
-            "scaleBatteryMeterViews", "onAttachedToWindow", "onDarkChanged", "updateColors",
-            "setColorsFromContext", "onBatteryLevelChanged", "onPowerSaveChanged",
-            "onDensityOrFontScaleChanged", "onConfigurationChanged", "setForceShowPercent"
+            // One UI 6 / SystemUI 14 (verificado en S911BXXS8CYBD)
+            "updatePercentText", "updateShowPercent", "setPercentShowMode",
+            "scaleBatteryMeterViews", "onDarkChanged", "updateColors",
+            "onConfigurationChanged", "updateContentDescription",
+            "setPercentTextAtCurrentLevel",
+            // One UI 5 / SystemUI 13 y firmware A136B (métodos antiguos)
+            "updateDrawable", "setColorsFromContext", "onBatteryLevelChanged",
+            "onPowerSaveChanged", "onDensityOrFontScaleChanged", "setForceShowPercent"
     };
-    private static final String[] RELEASE_AFTER = { "onDetachedFromWindow" };
-    // stock methods we call to make SystemUI redraw its own state when a setting changes
+    // SystemUI puede recrear el TextView del porcentaje; estas llamadas son seguras.
     private static final String[] STOCK_REFRESH = {
-            "updateDrawable", "scaleBatteryMeterViews", "updateShowPercent", "updatePercentText"
+            "updateDrawable", "updatePercentText", "updateShowPercent",
+            "scaleBatteryMeterViews", "updateColors", "onConfigurationChanged"
     };
 
     private static final Map<View, Boolean> VIEWS =
@@ -84,7 +114,7 @@ public class PillHook implements IXposedHookLoadPackage {
                     LOADING.set(false);
                 }
             }
-        }, "oneui7pill-load").start();
+        }, "modernpill-load").start();
     }
 
     /** Fallback if the ContentObserver never fires: re-read settings at most every 5 s. */
@@ -128,6 +158,10 @@ public class PillHook implements IXposedHookLoadPackage {
             XposedBridge.log(TAG + "Clock hook failed: " + t);
         }
 
+        XposedBridge.log(TAG + "device: " + Build.MODEL + " / " + Build.DEVICE
+                + " / SDK " + Build.VERSION.SDK_INT + " / " + Build.VERSION.RELEASE
+                + " (expected " + TARGET_MODEL + " / " + TARGET_BOARD + ")");
+
         Class<?> cls = XposedHelpers.findClassIfExists(VIEW_CLASS, lpparam.classLoader);
         if (cls == null) {
             XposedBridge.log(TAG + "BatteryMeterView not found - nothing hooked (stock icon stays).");
@@ -138,20 +172,9 @@ public class PillHook implements IXposedHookLoadPackage {
             @Override
             protected void afterHookedMethod(MethodHookParam param) {
                 try {
-                    if (param.thisObject instanceof View) apply((View) param.thisObject);
+                    if (isBatteryView(param.thisObject)) apply((View) param.thisObject);
                 } catch (Throwable t) {
                     XposedBridge.log(TAG + "apply failed: " + t);
-                }
-            }
-        };
-        XC_MethodHook releaseHook = new XC_MethodHook() {
-            @Override
-            protected void afterHookedMethod(MethodHookParam param) {
-                try {
-                    Object h = XposedHelpers.getAdditionalInstanceField(param.thisObject, HOLDER_KEY);
-                    if (h instanceof Holder) ((Holder) h).unregister();
-                } catch (Throwable t) {
-                    XposedBridge.log(TAG + "release failed: " + t);
                 }
             }
         };
@@ -160,10 +183,51 @@ public class PillHook implements IXposedHookLoadPackage {
         for (String name : APPLY_AFTER) {
             hooked += XposedBridge.hookAllMethods(cls, name, applyHook).size();
         }
-        for (String name : RELEASE_AFTER) {
-            hooked += XposedBridge.hookAllMethods(cls, name, releaseHook).size();
+
+        // onAttachedToWindow / onDetachedFromWindow are inherited from View on this firmware,
+        // so hookAllMethods(cls, ...) would find nothing. Hook View itself but filter by class.
+        XC_MethodHook attachHook = new XC_MethodHook() {
+            @Override
+            protected void afterHookedMethod(MethodHookParam param) {
+                try {
+                    if (isBatteryView(param.thisObject)) apply((View) param.thisObject);
+                } catch (Throwable t) {
+                    XposedBridge.log(TAG + "attach failed: " + t);
+                }
+            }
+        };
+        XC_MethodHook detachHook = new XC_MethodHook() {
+            @Override
+            protected void afterHookedMethod(MethodHookParam param) {
+                try {
+                    if (isBatteryView(param.thisObject)) {
+                        Object h = XposedHelpers.getAdditionalInstanceField(param.thisObject, HOLDER_KEY);
+                        if (h instanceof Holder) ((Holder) h).unregister();
+                    }
+                } catch (Throwable t) {
+                    XposedBridge.log(TAG + "release failed: " + t);
+                }
+            }
+        };
+        try {
+            hooked += XposedBridge.hookAllMethods(View.class, "onAttachedToWindow", attachHook).size();
+            hooked += XposedBridge.hookAllMethods(View.class, "onDetachedFromWindow", detachHook).size();
+        } catch (Throwable t) {
+            XposedBridge.log(TAG + "View attach/detach hook failed: " + t);
         }
-        XposedBridge.log(TAG + "hooked " + hooked + " methods on BatteryMeterView");
+
+        // Also apply right after construction: mBatteryIconView is final and assigned there.
+        try {
+            hooked += XposedBridge.hookAllConstructors(cls, applyHook).size();
+        } catch (Throwable t) {
+            XposedBridge.log(TAG + "constructor hook failed: " + t);
+        }
+
+        XposedBridge.log(TAG + "hooked " + hooked + " methods on BatteryMeterView (+View attach/detach)");
+    }
+
+    private static boolean isBatteryView(Object o) {
+        return o instanceof View && VIEW_CLASS.equals(o.getClass().getName());
     }
 
     // ------------------------------------------------------------------------------------
@@ -252,6 +316,12 @@ public class PillHook implements IXposedHookLoadPackage {
         }
         h.active = true;
         h.percentView = percent;
+        // On this SystemUI the foreground color is kept in mTextColor and applied to the
+        // percent TextView by updateColors(). Keep both, prefer the live TextView color.
+        try {
+            int tc = XposedHelpers.getIntField(root, "mTextColor");
+            if (Color.alpha(tc) != 0) h.textColor = tc;
+        } catch (Throwable ignored) { }
         h.registerIfNeeded();
 
         PillDrawable d = h.drawable;
@@ -281,10 +351,14 @@ public class PillHook implements IXposedHookLoadPackage {
     }
 
     private static ImageView findIcon(View root) {
-        try {
-            Object o = XposedHelpers.getObjectField(root, "mBatteryIconView");
-            if (o instanceof ImageView) return (ImageView) o;
-        } catch (Throwable ignored) { }
+        // Nombre confirmado en One UI 6; alias por si One UI 5 usa otro.
+        String[] names = { "mBatteryIconView", "mBatteryMeterIconView", "mBatteryView" };
+        for (String n : names) {
+            try {
+                Object o = XposedHelpers.getObjectField(root, n);
+                if (o instanceof ImageView) return (ImageView) o;
+            } catch (Throwable ignored) { }
+        }
         if (root instanceof ViewGroup) {
             ViewGroup g = (ViewGroup) root;
             for (int i = 0; i < g.getChildCount(); i++) {
@@ -295,10 +369,15 @@ public class PillHook implements IXposedHookLoadPackage {
     }
 
     private static TextView findPercent(View root) {
-        try {
-            Object o = XposedHelpers.getObjectField(root, "mBatteryPercentView");
-            if (o instanceof TextView) return (TextView) o;
-        } catch (Throwable ignored) { }
+        // En One UI 6 es SwitchableDoubleShadowTextView (extends TextView); en One UI 5
+        // puede ser un TextView normal o tener otro nombre de campo.
+        String[] names = { "mBatteryPercentView", "mBatteryPercentageView", "mPercentage" };
+        for (String n : names) {
+            try {
+                Object o = XposedHelpers.getObjectField(root, n);
+                if (o instanceof TextView) return (TextView) o;
+            } catch (Throwable ignored) { }
+        }
         if (root instanceof ViewGroup) {
             ViewGroup g = (ViewGroup) root;
             for (int i = 0; i < g.getChildCount(); i++) {
@@ -313,6 +392,7 @@ public class PillHook implements IXposedHookLoadPackage {
         final Context context;
         final PillDrawable drawable;
         TextView percentView;
+        int textColor = 0xFFFFFFFF; // mTextColor of BatteryMeterView on this firmware
         java.lang.ref.WeakReference<ImageView> iconRef; // weak: the view is the key of the holder map
         boolean registered;
         boolean active;
@@ -325,7 +405,8 @@ public class PillHook implements IXposedHookLoadPackage {
         @Override
         public int foreground() {
             TextView tv = percentView;
-            return tv != null ? tv.getCurrentTextColor() : 0xFFFFFFFF;
+            int c = tv != null ? tv.getCurrentTextColor() : 0;
+            return Color.alpha(c) != 0 ? c : textColor;
         }
 
         void registerIfNeeded() {

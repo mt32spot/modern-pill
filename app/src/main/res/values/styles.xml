@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.ModernPill" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:colorPrimary">@color/ui_accent</item>
+        <item name="android:colorPrimaryDark">@color/ui_header_start</item>
+        <item name="android:colorAccent">@color/ui_accent</item>
+        <item name="android:windowBackground">@color/ui_background</item>
+        <item name="android:statusBarColor">@color/ui_header_start</item>
+        <item name="android:navigationBarColor">@color/ui_card</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:windowActionModeOverlay">true</item>
+    </style>
+    <style name="Theme.ModernPill.Dark" parent="android:Theme.Material.NoActionBar">
+        <item name="android:colorPrimary">#FF9AA2FF</item>
+        <item name="android:colorPrimaryDark">#FF1A2138</item>
+        <item name="android:colorAccent">#FF9AA2FF</item>
+        <item name="android:windowBackground">#FF070B16</item>
+        <item name="android:statusBarColor">#FF1A2138</item>
+        <item name="android:navigationBarColor">#FF121A2B</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:windowActionModeOverlay">true</item>
+    </style>
+</resources>

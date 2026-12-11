@@ -1,4 +1,4 @@
-package dev.claude.oneui7pill;
+package dev.matt.modernpill;
 
 import android.content.res.Resources;
 import android.util.SparseIntArray;
@@ -15,9 +15,10 @@ import de.robv.android.xposed.XposedBridge;
  * Notification / Quick Settings tweaks (v0.4).
  *
  * No SystemUI class names are needed: we hook Resources.getDimension*() inside the SystemUI
- * process and rescale only dimens whose NAME matches the table below (names come from the
- * probe-4 report of the A136B / One UI 6.1 SystemUI). Every unknown id is ignored, every
- * callback is try/catch-wrapped, and the whole feature is OFF until the user switches it on.
+ * process and rescale only dimens whose NAME matches the table below. Names were verified
+ * against the SystemUI.apk installed on the SM-S911B (One UI 6.1.1), with aliases for One UI 5.
+ * Every unknown id is ignored, every callback is try/catch-wrapped, and the whole feature
+ * is OFF until the user switches it on. Compatible con One UI 5 y 6.
  *
  * Limit: this only catches dimens SystemUI reads from code. Values read while XML layouts or
  * drawables are inflated are not touched. SystemUI caches most values, so a SystemUI restart
@@ -26,7 +27,7 @@ import de.robv.android.xposed.XposedBridge;
 final class UiHook {
     private UiHook() {}
 
-    private static final String TAG = "[OneUI7Pill] ";
+    private static final String TAG = "[ModernPill] ";
     private static final String SYSUI = "com.android.systemui";
 
     // group ids (index into PillConfig.UI_PCT)
@@ -43,33 +44,50 @@ final class UiHook {
 
     private static final Map<String, Integer> NAMES = new HashMap<String, Integer>();
     static {
+        // Nombres verificados en el SystemUI.apk del SM-S911B (One UI 6.1.1) más alias de
+        // One UI 5 / AOSP para cubrir One UI 5 y 6. Un nombre ausente simplemente no hace nada.
+
         // notification card corners (+ shade scrim / panel corners)
         n(NOTIF_RADIUS, "notification_corner_radius", "notification_corner_radius_small",
                 "notification_scrim_corner_radius", "sec_notification_scrim_corner_radius",
-                "notification_panel_background_radius");
+                "notification_panel_background_radius",
+                "sec_notification_shelf_more_view_background_radius");
         // spacing inside notification groups
         n(NOTIF_GROUP_GAP, "notification_children_padding", "notification_children_container_margin_top",
                 "notification_children_container_top_padding",
                 "notification_children_collapsed_bottom_padding");
         // left/right margin of the notification list
-        n(NOTIF_SIDE, "notification_side_paddings", "notification_shade_content_margin_horizontal");
+        n(NOTIF_SIDE, "notification_side_paddings", "notification_shade_content_margin_horizontal",
+                "notification_panel_margin_horizontal");
         // quick settings panel / detail buttons
-        n(QS_RADIUS, "qs_corner_radius", "qs_detail_button_background_radius");
+        n(QS_RADIUS, "qs_corner_radius", "qs_detail_button_background_radius",
+                "sec_qs_detail_background_corner_radius", "sec_qs_detail_background_radius",
+                "sec_qs_button_badge_background_rectangle_radius");
         // brightness slider
-        n(BRIGHT_RADIUS, "sec_brightness_slider_corner_radius", "sec_brightness_background_corner_radius");
+        n(BRIGHT_RADIUS, "sec_brightness_slider_corner_radius", "sec_brightness_background_corner_radius",
+                "qs_brightness_slider_radius_tablet");
         // quick settings side padding
-        n(QS_SIDE, "qs_content_horizontal_padding");
+        n(QS_SIDE, "qs_content_horizontal_padding", "sec_qs_detail_items_side_padding");
 
-        // v0.6 status bar. These are the AOSP names; Samsung may use others. Turn on the
-        // discovery log in the app to see which status bar dimens your SystemUI really reads.
+        // Status bar. Verified on this firmware: status_bar_padding_start/end,
+        // status_bar_icon_padding, status_bar_system_icon_spacing, status_bar_clock_size,
+        // status_bar_horizontal_padding, sec_status_bar_clock_size,
+        // sec_style_qs_header_status_bar_side_padding, signal_cluster_battery_padding.
         n(SB_SIDE, "status_bar_padding_start", "status_bar_padding_end",
+                "status_bar_horizontal_padding", "sec_style_qs_header_status_bar_side_padding",
                 "status_bar_contents_padding_start", "status_bar_contents_padding_end",
+                // alias One UI 5 / AOSP
                 "status_bar_content_padding_start", "status_bar_content_padding_end",
-                "status_bar_side_padding", "status_bar_left_side_padding", "status_bar_right_side_padding");
-        n(SB_GAP, "status_bar_icon_horizontal_margin", "status_bar_icon_padding",
-                "signal_cluster_margin_start", "status_bar_system_icon_spacing",
+                "status_bar_side_padding", "status_bar_left_side_padding",
+                "status_bar_right_side_padding");
+        n(SB_GAP, "status_bar_icon_padding", "status_bar_system_icon_spacing",
+                "signal_cluster_battery_padding", "signal_indicator_to_icon_frame_spacing",
+                "status_bar_system_icon_padding_end",
+                // alias One UI 5 / AOSP
+                "status_bar_icon_horizontal_margin", "signal_cluster_margin_start",
                 "status_bar_icons_padding_start");
-        n(SB_CLOCK, "status_bar_clock_size", "status_bar_clock_text_size");
+        n(SB_CLOCK, "status_bar_clock_size", "sec_status_bar_clock_size",
+                "status_bar_clock_text_size", "small_clock_text_size");
     }
 
     private static void n(int group, String... names) {

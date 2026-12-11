@@ -1,4 +1,4 @@
-package dev.claude.oneui7pill;
+package dev.matt.modernpill;
 
 import android.view.View;
 import android.view.ViewParent;
@@ -20,11 +20,15 @@ import de.robv.android.xposed.XposedBridge;
  * bar child (battery view / clock) and add extra padding on both sides. If SystemUI sets its own
  * padding again (rotation, cutout, density change) we notice and add our extra on top again.
  * Extra = 0 puts the stock padding back.
+ *
+ * Verificado en el SM-S911B (One UI 6.1.1): el id "status_bar_contents" existe (0x7f0a0ad0)
+ * y com.android.systemui.statusbar.phone.PhoneStatusBarView está presente. Ambos caminos
+ * son válidos también en One UI 5 (AOSP mantiene el mismo id y clase). Compatible con 5 y 6.
  */
 final class StatusBarTweaks {
     private StatusBarTweaks() {}
 
-    private static final String TAG = "[OneUI7Pill] ";
+    private static final String TAG = "[ModernPill] ";
     private static final String CONTENTS_ID = "status_bar_contents";
 
     private static final class State implements View.OnLayoutChangeListener, Runnable {

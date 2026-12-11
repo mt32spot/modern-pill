@@ -1,4 +1,4 @@
-package dev.claude.oneui7pill;
+package dev.matt.modernpill;
 
 import android.content.ContentProvider;
 import android.content.ContentValues;
@@ -11,7 +11,7 @@ import android.net.Uri;
 import java.util.Map;
 
 /**
- * Holds the module settings (int values, keys "oneui7pill_*") in the module app's own storage.
+ * Holds the module settings (int values, keys "modernpill_*") in the module app's own storage.
  * SystemUI reads them through this provider; only the module app (same signature) can write.
  * Replaces Settings.System, which newer Samsung firmware rejects with IllegalArgumentException.
  */

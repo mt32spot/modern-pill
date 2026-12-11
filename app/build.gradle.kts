@@ -1,14 +1,15 @@
 plugins { id("com.android.application") }
 
 android {
-    namespace = "dev.claude.oneui7pill"
+    namespace = "dev.matt.modernpill"
     compileSdk = 34
+    buildToolsVersion = "35.0.0"
     defaultConfig {
-        applicationId = "dev.claude.oneui7pill"
+        applicationId = "dev.matt.modernpill"
         minSdk = 26
         targetSdk = 34
-        versionCode = 9
-        versionName = "0.7.0"
+        versionCode = 13
+        versionName = "2.1-modern"
     }
     buildTypes {
         release {

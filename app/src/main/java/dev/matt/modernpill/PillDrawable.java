@@ -1,4 +1,4 @@
-package dev.claude.oneui7pill;
+package dev.matt.modernpill;
 
 import android.graphics.Canvas;
 import android.graphics.Color;

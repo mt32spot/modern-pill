@@ -1,4 +1,4 @@
-package dev.claude.oneui7pill;
+package dev.matt.modernpill;
 
 import android.content.ContentResolver;
 import android.content.ContentValues;
@@ -12,8 +12,8 @@ import java.util.Map;
 public final class PillConfig {
     private PillConfig() {}
 
-    public static final String P = "oneui7pill_";
-    public static final String AUTH = "dev.claude.oneui7pill.cfg";
+    public static final String P = "modernpill_";
+    public static final String AUTH = "dev.matt.modernpill.cfg";
     public static final Uri URI = Uri.parse("content://" + AUTH + "/all");
     public static final String K_ENABLED = P + "enabled";
     public static final String K_ANIM = P + "anim";

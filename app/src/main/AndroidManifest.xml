@@ -1,17 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <permission android:name="dev.claude.oneui7pill.permission.WRITE_CONFIG"
+    <permission android:name="dev.matt.modernpill.permission.WRITE_CONFIG"
         android:protectionLevel="signature" />
 
     <application
         android:allowBackup="false"
-        android:label="One UI 7 Battery Pill">
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:label="@string/app_name">
 
         <activity
             android:name=".MainActivity"
             android:exported="true"
-            android:label="One UI 7 Pill">
+            android:label="@string/app_name"
+            android:theme="@style/Theme.ModernPill">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -24,14 +27,14 @@
 
         <provider
             android:name=".ConfigProvider"
-            android:authorities="dev.claude.oneui7pill.cfg"
+            android:authorities="dev.matt.modernpill.cfg"
             android:exported="true"
             android:directBootAware="true"
-            android:writePermission="dev.claude.oneui7pill.permission.WRITE_CONFIG" />
+            android:writePermission="dev.matt.modernpill.permission.WRITE_CONFIG" />
 
         <meta-data android:name="xposedmodule" android:value="true" />
         <meta-data android:name="xposeddescription"
-            android:value="One UI 7 style pill battery indicator for One UI 6.1 SystemUI (SM-A136B)" />
+            android:value="@string/module_description" />
         <meta-data android:name="xposedminversion" android:value="82" />
         <meta-data android:name="xposedscope" android:resource="@array/xposed_scope" />
     </application>

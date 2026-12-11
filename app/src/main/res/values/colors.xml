@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Icono del módulo -->
+    <color name="ic_launcher_background">#FF151A2B</color>
+    <color name="matt_accent">#FF4F46E5</color>
+    <color name="matt_accent_2">#FF2563EB</color>
+
+    <!-- Tema de la interfaz (NO afecta a la píldora) -->
+    <color name="ui_background">#FFF4F6FB</color>
+    <color name="ui_card">#FFFFFFFF</color>
+    <color name="ui_border">#FFE3E8F1</color>
+    <color name="ui_divider">#FFF0F2F6</color>
+    <color name="ui_text">#FF0F172A</color>
+    <color name="ui_text_muted">#FF6C7A91</color>
+    <color name="ui_accent">#FF4F46E5</color>
+    <color name="ui_accent_2">#FF2F6FE4</color>
+    <color name="ui_header_start">#FF4F46E5</color>
+    <color name="ui_header_end">#FF2F6FE4</color>
+    <color name="ui_card_top">#FFFFFFFF</color>
+    <color name="ui_card_bottom">#FFFBFCFE</color>
+</resources>
