@@ -63,7 +63,7 @@ gradle :app:assembleDebug --no-daemon
 
 El APK queda en `app/build/outputs/apk/debug/app-debug.apk`.
 
-El repo también tiene un flujo de GitHub Actions (`.github/workflows/build.yml`). Cada push compila el APK y lo sube como artefacto `OneUI7Pill-apk`.
+El repo también tiene un flujo de GitHub Actions (`.github/workflows/build.yml`). Cada push compila el APK y lo sube como artefacto `modern-pill-apk`.
 
 ## 5. Ajustes
 
